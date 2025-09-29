@@ -1,0 +1,25 @@
+package Ejercicio4;
+
+public abstract class Combatiente {
+    private String nombre;
+    protected int vida;
+    protected int ataque;
+
+    public Combatiente(String nombre, int vida, int ataque) {
+        this.nombre = nombre;
+        this.vida = vida;
+        this.ataque = ataque;
+    }
+
+    public String getNombre() { return nombre; }
+    public int getVida() { return vida; }
+    public int getAtaque() { return ataque; }
+    public boolean estaVivo() { return vida > 0; }
+
+    public void recibirDaño(int daño) {
+        vida -= daño;
+        if (vida < 0) vida = 0;
+    }
+
+    public abstract void atacar(Combatiente objetivo);
+}
